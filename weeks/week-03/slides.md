@@ -206,7 +206,7 @@ that is the whole point.
 <!-- _class: punch -->
 
 ## This has been in the application since week 2.
-## Seven weeks before there is a queue to need it.
+## Nine weeks before there is a queue to need it.
 
 <!--
 Designed in, not bolted on. That is the habit being taught, and it is worth saying out loud.
@@ -347,7 +347,26 @@ rather than as topics.
 
 # Practical
 
-Lab 1, Parts 4–5 — the heaviest block so far
+Lab 1 — Part 6 first, then Parts 4–5
+
+---
+
+<!-- _class: demo -->
+
+## Part 6 first — 15 minutes: push, and see a run
+
+```bash
+git add -A && git commit -m "Lab 1 work so far"
+git push
+```
+
+Open your repository's **Actions** tab. A run, green or red, on every screen before we move on.
+
+Red and green on purpose, and the four questions: your own time.
+
+<!--
+Goes first because Lab 1 is handed in as a commit link from this repository: anyone who cannot push finds out now, not at the deadline. Expect: no private repository yet (GitHub 101 section 3); a password prompt where a token or SSH key is needed; permission denied naming the course repository, because main still tracks upstream: git push -u origin main, once. Walk the room and check every screen.
+-->
 
 ---
 
@@ -388,13 +407,16 @@ python3 tools/measure.py --url http://127.0.0.1:8080 \
   --requests 12 --concurrency 4
 ```
 
-**Run each three times.** Then try 8, 16, 32.
+**Run each three times.** Then try 8, 16, 32 — with **`--requests` at least 4× the concurrency**.
 
-One run is one sample of a noisy system.
+12 requests at concurrency 32 is still concurrency 12. One run is one sample of a noisy system.
 
 <!--
 Watch for single runs. Insist on three. The variation between them IS the finding, and a
 student who reports one run has not yet understood what a measurement is.
+Also watch for --requests 12 at concurrency 16 or 32: throughput looks flat from 16 up, an
+artefact of the tool. Measured locally with 200 ms delay: 12 requests gives 57 req/s at both 16
+and 32; 128 requests at 32 gives 148 req/s. Ask how many requests were ever in flight.
 -->
 
 ---
@@ -440,8 +462,8 @@ Repeat the trial warning. Someone always forgets.
 
 | | |
 |---|---|
-| Read the week 3 notes | 25 min |
-| Lab 1 Parts 4–5 and the write-up | 155 min |
+| Read the week 3 notes | 20 min |
+| Lab 1 Parts 4–6 and the write-up | 160 min |
 
 **Lab 1 is due at the end of this week.** The write-up is part of the work, not an extra.
 

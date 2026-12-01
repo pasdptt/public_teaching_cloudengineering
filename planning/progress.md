@@ -867,6 +867,21 @@ paper and key. Both are listed in `exam-papers/README.md`. The decks for weeks 7
   have refused `week-08-practice.md`. It now matches `practice` anywhere in a file name, and
   `.gitignore` has `*-practice*.md`. The content fingerprint would have caught the file anyway.
 
+### Week 3 pre-session fixes (2026-12-01)
+
+- **Lab 1 Part 5 produced a false plateau.** After commands using `--requests 12`, it said to try
+  concurrency 16 and 32, but the tool never has more requests in flight than it sends. Measured
+  locally with a 200 ms delay: 57 req/s at both 16 and 32 with 12 requests, and 148 req/s at 32
+  with 128. The lab, the week 3 slide and the guide now say to send at least four times the
+  concurrency. The private Lab 1 notes say how to mark submissions made before the fix.
+- **CI (Part 6) had no time in the session**, although the README and the schedule (D-23) said it
+  did. It now takes the first 15 minutes of the practical block, so every student has pushed to
+  the private repository Lab 1 is handed in from, with the instructor in the room. New slide; the
+  deck is 37 slides.
+- Smaller: "seven weeks before there is a queue" is nine (week 2 to week 11); the workload
+  slide now matches the budget (20 reading, 160 lab); Lab 1 Part 1 says the second terminal
+  must be in `application/` too.
+
 ### Still to author
 
 The final paper and key (private, `exam-papers/`) · instructor solutions for Labs 2, 4 and 6.

@@ -45,7 +45,7 @@ its mood, and it stays strict so that nothing changes as you step through a deck
 |---|---|---|
 | 1 | [What makes a cloud](https://claude.ai/artifact/Bc9LrKS3qQUSmKod4jhWJW) | 40 |
 | 2 | [Processes, isolation, containers](https://claude.ai/artifact/Kmfv5f7AJWXtaSmDkSHVQr) | 37 |
-| 3 | [State, latency, failure](https://claude.ai/artifact/S6bTkK7r4R1d1gvJoG4MGU) | 36 |
+| 3 | [State, latency, failure](https://claude.ai/artifact/S6bTkK7r4R1d1gvJoG4MGU) | 37 |
 | 4 | [Hierarchy, virtual machines, identity](https://claude.ai/artifact/8T9hqZG8EMCS84ZpdizsH5) | 35 |
 | 5 | [Networking and access boundaries](https://claude.ai/artifact/AsdYRw31iwvXMdU3yeaPUd) | 31 |
 | 6 | [Storage abstractions](https://claude.ai/artifact/7XQupUBwbESPSXDj2Hug3B) | 34 |
@@ -187,7 +187,7 @@ directive and does not become a note.
 |---|---|---|
 | 1 | What makes a cloud | 40 |
 | 2 | Processes, isolation, containers | 37 |
-| 3 | State, latency, failure | 36 |
+| 3 | State, latency, failure | 37 |
 | 4 | Hierarchy, virtual machines, identity | 35 |
 | 5 | Networking and access boundaries | 31 |
 | 6 | Storage abstractions | 34 |

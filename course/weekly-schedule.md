@@ -61,8 +61,9 @@ test suite runs on every push (Lab 1 Part 6).
 **Outcomes:** CLO-2, CLO-3 (foundations), CLO-5 (foundations), CLO-9 (thread begins).
 **Due:** Lab 1.
 
-> **The CI thread starts here (D-23).** Fifteen minutes of the discussion block, and about
-> twenty minutes of student time. From now on every push runs the tests, and every later lab
+> **The CI thread starts here (D-23).** The first fifteen minutes of the practical block, and
+> about twenty minutes of student time. It goes first so that every student has pushed to their
+> private repository, the one Lab 1 is handed in from, with the instructor in the room. From now on every push runs the tests, and every later lab
 > submits through a repository whose checks are green. Students live with a pipeline for ten
 > weeks before week 13 teaches them what one is — the same pattern as meeting idempotency in
 > week 2 and the queue that needs it in week 11.

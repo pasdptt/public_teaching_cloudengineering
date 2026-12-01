@@ -107,7 +107,9 @@ cd application
 DOCAPP_LOG_LEVEL=debug python3 -m docapp
 ```
 
-In a second terminal, send a request with a request id you choose:
+In a second terminal, go to the same folder first (`cd application` from the repository root),
+because the request below sends a file by a path relative to it. Then send a request with a
+request id you choose:
 
 ```bash
 curl -i -X POST http://127.0.0.1:8080/documents \
@@ -290,11 +292,14 @@ python3 tools/measure.py --url http://127.0.0.1:8080 --requests 12 --concurrency
 
 **Run each three times.** One run is one sample of a noisy system.
 
-Then push further: try concurrency 8, 16, 32. Somewhere the numbers stop improving the way
-they did at first.
+Then push further: try concurrency 8, 16, 32. **Raise `--requests` with it, to at least four
+times the concurrency** (32 at 8, 64 at 16, 128 at 32). The tool can never have more requests
+in flight than it sends, so 12 requests at concurrency 32 is still concurrency 12, and the
+numbers would stop improving because of the tool, not the application. Somewhere, with enough
+requests, the numbers stop improving the way they did at first.
 
-**Record:** a small table of concurrency against wall time, throughput and p50/p95 latency,
-with your machine and the delay setting stated.
+**Record:** a small table of concurrency and request count against wall time, throughput and
+p50/p95 latency, with your machine and the delay setting stated.
 
 **Explain, in about 150 words:**
 

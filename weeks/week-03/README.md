@@ -9,9 +9,9 @@ Distributed basics, state, latency, failure.
 
 ## Do
 
-- **In the session:** Lab 1 finish + **CI set up**.
+- **In the session:** Lab 1 **Part 6 first** (push to your private repository and see a CI run), then Parts 4–5.
 - **Lab 1 continues** from week 2: [brief](../week-02/lab-01/README.md) · [rubric](../week-02/lab-01/rubric.md)
-  - This week: **Parts 3–6** — Parts 4–5 in the session; Part 6 sets up CI.
+  - This week: **Parts 3–6**. Part 6 (CI) starts the session's practical, then Parts 4–5.
 - **Your own time this week:** about 180 minutes — 20 reading, 160 lab or project.
 
 ## Due

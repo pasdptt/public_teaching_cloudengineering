@@ -4,7 +4,7 @@
 |---|---|
 | **Outcomes** | CLO-2, CLO-3 (foundations), CLO-5 (foundations) |
 | **Assessment** | **Lab 1 due** at the end of this week |
-| **Practical** | Lab 1 Parts 3–5 |
+| **Practical** | Lab 1 Part 6 (CI) first, then Parts 4–5 |
 | **Prep time** | ~3.5 h first delivery, ~1 h subsequently |
 
 ## Session objectives
@@ -30,7 +30,7 @@
 | Where state lives | 20 | Three levels. Tie directly to what they saw in Lab 1 Part 3. |
 | Stateless execution | 15 | What it unlocks, what forecloses it, and the blast radius that follows |
 | **Discussion** | 20 | Lab 1 Part 3 results compared across the room |
-| Practical | 60 | Lab 1 Parts 4–5 |
+| Practical | 60 | Lab 1 Part 6 first (15): push, and see a run. Then Parts 4–5 (45) |
 
 **180 minutes exactly.** 90 concepts · 20 discussion · 60 practical, plus the break.
 
@@ -73,8 +73,8 @@ curl -i -X POST .../jobs -H 'Idempotency-Key: demo' -d '{...}'   # 200, deduplic
 curl -sS .../stats                                               # jobs_created: 1
 ```
 
-Point out that this has been in the application since week 2, seven weeks before there is a
-queue to require it. Designed in, not bolted on. That is the habit being taught.
+Point out that this has been in the application since week 2, nine weeks before there is a
+queue to require it (week 11). Designed in, not bolted on. That is the habit being taught.
 
 ### Three levels of state, using what they saw last week
 
@@ -119,7 +119,17 @@ arrive as answers rather than as topics.
 
 ## Practical block (60 min)
 
-Lab 1 Parts 4 and 5. This is the heaviest independent block of the first three weeks.
+**Part 6 first, 15 minutes.** Everyone pushes to their private repository and sees a run in
+the Actions tab. Turning it red and green, and the four questions, can wait for their own time.
+It goes first for a practical reason as much as D-23's: Lab 1 is handed in as a commit link
+from that repository, so a student who cannot push finds out today, with you in the room, not
+at the deadline. Expect no private repository yet (GitHub 101 §3), an HTTPS password prompt where
+a token or SSH key is needed, and *permission denied* naming the course repository: `main` still
+tracks `upstream`, fixed by `git push -u origin main` once.
+Check off the room: a run, green or red, on every screen.
+
+**Then Parts 4 and 5, 45 minutes.** This is the heaviest independent block of the first three
+weeks.
 
 Expect on Part 4 (`FileJobStore`):
 
@@ -133,6 +143,14 @@ Expect on Part 4 (`FileJobStore`):
 
 On Part 5, watch for single runs. Insist on three. The variation between them *is* the
 finding, and a student who reports one run has not yet understood what a measurement is.
+
+Also watch the request count at high concurrency. With `--requests 12`, concurrency 16 and 32
+behave exactly like 12, because the tool never has more requests in flight than it sends, so
+throughput looks flat from 16 up. Measured on a laptop with a 200 ms delay: 12 requests gave
+57 req/s at both 16 and 32, and 128 requests at 32 gave 148 req/s. The lab now says to send at
+least four times the concurrency. A student who reports the false plateau has found a real
+limitation of the instrument: ask how many requests were ever in flight, and credit the answer
+under question 4.
 
 **Remind them what the rubric weights.** Band B (explanation and evidence) is 40 marks;
 band A (working implementation) is 35. A perfect `FileJobStore` with a thin write-up scores

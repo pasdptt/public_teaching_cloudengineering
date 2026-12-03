@@ -323,18 +323,19 @@ Hand out the fallback sheet to everyone, not just the students you expect to nee
 
 1. Activate the Free Trial.
 2. Create **one** project. Write down its id.
-3. Install `gcloud`, then:
+3. `gcloud` installed before today (Windows: **inside WSL**), then:
 
 ```bash
 gcloud init
 gcloud config list                 # your project and account
 gcloud billing accounts list       # your trial billing account
+gcloud services enable compute.googleapis.com iam.googleapis.com
 ```
 
 4. **Budget alert at $1.**
 
 <!--
-RECORD WHO ACTIVATED AND ON WHAT DATE. Their 90 days starts now and week 15 has to fit inside it. Anyone who activated early in week 1 needs a plan today.
+Students were asked to install gcloud before the session (operations/student-setup.md); anyone who did not starts the download now and joins at step 3. On WSL, if the sign-in browser never returns, gcloud init --no-launch-browser. The services step takes a minute or two, and it is where an unlinked billing account shows up: fix it here, not in Part 1. RECORD WHO ACTIVATED AND ON WHAT DATE. Their 90 days starts now and week 15 has to fit inside it. Anyone who activated early in week 1 needs a plan today.
 -->
 
 ---

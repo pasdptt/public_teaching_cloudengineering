@@ -4,7 +4,8 @@ The schedule in `course/weekly-schedule.md` is written as **relative weeks 1–1
 worksheet is the one place real dates are entered, and the one place the GCP trial
 arithmetic is re-checked after they are.
 
-Status: **unfilled — awaiting Q-01.** Do not date the syllabus from anywhere else.
+Status: **filled 2026-12-03 (D-75)**, except week 15, which is not yet fixed. Sessions are on
+Saturdays. Do not date the syllabus from anywhere else.
 
 ---
 
@@ -12,21 +13,22 @@ Status: **unfilled — awaiting Q-01.** Do not date the syllabus from anywhere e
 
 | Week | Date of session | Notes (holiday, deadline, break) |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
-| 4 |  | ← trial activation week |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
-| 8 |  | ← **Quiz 4** · practice questions · trial check (no teaching, no midterm) |
-| 9 |  |  |
-| 10 |  |  |
-| 11 |  | ← project brief released |
-| 12 |  | ← project proposal due, with Lab 5 |
-| 13 |  | ← last teaching week · Lab 6 (one week) · design review |
-| 14 |  | ← **final exam** · Lab 6 due · peer review (no teaching) |
-| 15 |  | ← demonstrations + final submission |
+| 1 | Sat 14 Nov 2026 |  |
+| 2 | Sat 21 Nov 2026 |  |
+| 3 | Tue 1 Dec 2026 | Make-up session |
+| 4 | Sat 5 Dec 2026 | ← trial activation week |
+| — | Sat 12 Dec 2026 | **No class.** Lab 2 has two weeks |
+| 5 | Sat 19 Dec 2026 | Lab 2 due |
+| 6 | Sat 26 Dec 2026 |  |
+| 7 | Sat 2 Jan 2027 |  |
+| 8 | Sat 9 Jan 2027 | ← **Quiz 4** · practice questions · trial check (no teaching, no midterm) |
+| 9 | Sat 16 Jan 2027 |  |
+| 10 | Sat 23 Jan 2027 |  |
+| 11 | Sat 30 Jan 2027 | ← project brief released |
+| 12 | Sat 6 Feb 2027 | ← project proposal due, with Lab 5 |
+| 13 | Sat 13 Feb 2027 | ← last teaching week · Lab 6 (one week) · design review |
+| 14 | Sat 20 Feb 2027 | ← **final exam** · Lab 6 due · peer review (no teaching) |
+| 15 | **not yet fixed** | ← demonstrations + final submission. The instructor wants everything finished by 20 Feb, and there is no Saturday left before it: week 15 needs a make-up session (as week 3 had), or to share a day with week 14 |
 
 Twelve teaching weeks (1–7, 9–13), and three that do not teach (8, 14, 15) — D-66. If the
 institution fixes its own exam week, put the final there and move **only** the exam; the
@@ -47,12 +49,19 @@ to activate early** precisely so this window can be aimed.
 Fill in:
 
 ```text
-(a) Date of the Week 4 session (trial activation)         = ____________
-(b) Trial expiry for a student who activates on (a)       = (a) + 90 days = ____________
-(c) Date of the Week 15 session (demonstrations)          = ____________
-(d) Final cleanup-verification deadline                   = ____________
-(e) Slack remaining                                       = (b) − (d) = ______ days
+(a) Date of the Week 4 session (trial activation)         = Sat 5 Dec 2026
+(b) Trial expiry for a student who activates on (a)       = (a) + 90 days = Fri 5 Mar 2027
+(c) Date of the Week 15 session (demonstrations)          = not fixed; on or before 20 Feb 2027
+(d) Final cleanup-verification deadline                   = Sat 20 Feb 2027 (day 77)
+(e) Slack remaining                                       = (b) − (d) = 13 days
 ```
+
+**Result, 2026-12-03: 13 days, one short of the rule below. Accepted (D-75)**, because the
+calendar is fixed and ends on 20 Feb: no teaching week can slip past it. What would break it:
+week 15 moved after 20 Feb by more than 13 days (6 March or later), or a student activating
+more than 13 days after 5 Dec. A student who activates late (a failed signup retried, say)
+gets correspondingly more slack, not less. A student who activated **before** 5 Dec has less:
+ask in the session, and check their date against 20 Feb.
 
 **Decision rule:**
 
@@ -80,7 +89,8 @@ eligibility. That is against Google's terms and is not an option the course offe
 
 ## 3. Check quiz and milestone placement against the dated calendar
 
-Quizzes sit in weeks 2, 4, 6, 9, 11, 13; the exams in weeks 8 and 14 (D-66). After dating:
+Quizzes sit in weeks 2, 4, 6, 8, 11, 13; the one exam, the final, in week 14 (D-66, D-74). After
+dating:
 
 - [ ] No quiz falls in a week whose session is cancelled by a holiday.
 - [ ] Every quiz assesses only outcomes taught in or before the **previous** week — re-check
@@ -90,14 +100,13 @@ Quizzes sit in weeks 2, 4, 6, 9, 11, 13; the exams in weeks 8 and 14 (D-66). Aft
       for that week already accounts for this (`course/workload-budget.md`), but a shifted
       calendar can break it.
 - [ ] Week 15 has the full 3 hours available; demonstrations need up to 120 minutes of it.
-- [ ] Weeks 8 and 14 each have the full 3 hours in one room, for a 120-minute written exam. If
-      the institution requires exams in a separate exam period, record where they move and
-      what the freed session is used for.
+- [ ] Week 14 has the full 3 hours in one room, for the 150-minute written final. If the
+      institution requires exams in a separate exam period, record where it moves and what
+      the freed session is used for.
 
 ---
 
 ## 4. Record the outcome
 
-Once filled, copy a two-line summary into `planning/decisions.md` as decision **D-19**
-("Semester dates fixed; trial window verified with N days of slack") and update
-`planning/progress.md`.
+Recorded as **D-75** in `planning/decisions.md` (2026-12-03). The template's original "D-19"
+was already taken by the free-tier decision.

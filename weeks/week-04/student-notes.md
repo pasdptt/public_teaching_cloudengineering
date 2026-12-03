@@ -114,6 +114,10 @@ from.
 
 ## Your trial, and your guardrails
 
+**Before the session, install the `gcloud` CLI** (on Windows, inside WSL) with the
+[setup guide](../../operations/student-setup.md#the-google-cloud-cli-before-week-4). Install
+only: no account is needed for that, and you sign in in the session.
+
 In the session you will activate the Free Trial: $300, 90 days from *your* signup. A payment
 method is required for identity verification only, and a **temporary authorisation of
 roughly $0–$1 may appear on your statement for a few days**. It is not a charge.

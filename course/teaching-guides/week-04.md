@@ -90,17 +90,25 @@ is the fix and lands much harder after this.
 - [ ] Re-fetch the trial terms (`course/references.md` R-01, R-02) and update anything stale
 - [ ] Have `operations/cloud-access-and-fallback.md` §4 ready to hand out
 - [ ] Know which students flagged an eligibility or payment problem in week 1
+- [ ] Remind students to install `gcloud` before the session, install only, no sign-in
+      (`operations/student-setup.md`, "The Google Cloud CLI"). A room of downloads at once
+      is the slowest part of activation otherwise
 
 **In the session, in this order:**
 
 1. Activate. Expect the payment-method authorisation question — say up front that a $0–$1
    pending authorisation may appear for a few days and is not a charge.
 2. One project each. Note the id.
-3. `gcloud init`.
-4. **Budget alert at $1.** Say why $1 and not $150: the whole course costs under a dollar, so
+3. `gcloud init`. `gcloud` should already be installed (Windows: inside WSL, where the lab's
+   bash scripts run, not with the Windows installer). On WSL, if the sign-in browser never
+   returns, Ctrl-C and `gcloud init --no-launch-browser`.
+4. `gcloud services enable compute.googleapis.com iam.googleapis.com`. A new project has both
+   off. This is where an unlinked billing account shows up, a minute before Part 1 instead of
+   in the middle of it.
+5. **Budget alert at $1.** Say why $1 and not $150: the whole course costs under a dollar, so
    this alert should never fire, and one at 50% of the credit would only tell them something
    had been wrong for weeks.
-5. Say, again: **an alert is a notification, not a cap.**
+6. Say, again: **an alert is a notification, not a cap.**
 
 **Students who cannot activate start the fallback path in this session, at their desk, at the
 same time as everyone else.** Not privately afterwards. The design intent is that taking the
@@ -114,8 +122,10 @@ now, not in week 14.
 
 ## Quiz 2 (15 min, weeks 1–3)
 
-CLO-1, CLO-2, CLO-3 (introductory). Scenarios: attribute an incident; correct a statement
-about state durability; explain a container/VM difference; identify what survives a restart.
+CLO-1, CLO-2, CLO-3 (introductory). Four questions: correct the "lightweight VM" account of a
+container; what survives a container's deletion and a process restart; why a request from
+another machine fails when the application listens on `127.0.0.1`; and whether to retry a
+`POST /jobs` that timed out.
 No service-name recall. Key in the private repository.
 
 ---
@@ -136,7 +146,8 @@ No service-name recall. Key in the private repository.
 ## Practical: Lab 2 Parts 1–2 (45 min)
 
 Expect:
-- **Billing not linked to the project** → every create call fails on permissions.
+- **Billing not linked to the project** → every create call fails on permissions. The
+  services step in activation should have caught it; if not, link it and re-run that step.
 - **New-account quotas** → they have probably created more than one instance.
 - **`gcloud compute ssh` slow on first use** — it generates and propagates a key. Tell them to
   wait rather than re-run it five times.

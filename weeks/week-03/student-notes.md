@@ -163,4 +163,7 @@ implementation.
 Cloud proper. The resource hierarchy, regions and zones, virtual machines, and identity. You
 activate your Google Cloud trial in the session, set up billing alerts, and start Lab 2.
 
-**Do not activate your trial before the session.** Ninety days has to reach week 15.
+**Do not activate your trial before the session.** Ninety days has to reach week 15. **Do**
+install the `gcloud` CLI before it (on Windows, inside WSL), with the
+[setup guide](../../operations/student-setup.md#the-google-cloud-cli-before-week-4). Installing
+needs no account.

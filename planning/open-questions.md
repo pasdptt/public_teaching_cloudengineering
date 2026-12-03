@@ -11,7 +11,7 @@ Last updated: 2026-09-21.
 
 ## Blocking — needed before the schedule can be dated
 
-### Q-01 · Semester dates, holidays and institutional deadlines
+### ~~Q-01 · Semester dates, holidays and institutional deadlines~~ — **RESOLVED 2026-12-03** (D-75), except the date of week 15
 **Owner:** instructor / registrar
 **Blocks:** fixing quiz dates, project milestones, and — critically — the date students
 activate the GCP trial.

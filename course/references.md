@@ -35,6 +35,13 @@ Cloud Run 2M requests, 360,000 GB-seconds, 180,000 vCPU-seconds/month · Pub/Sub
 messages/month · Cloud Logging first 50 GiB per project/month · Cloud Build 2,500
 build-minutes/month.
 
+**RE-FETCHED 2026-12-03** (page dated 2026-12-01): everything above unchanged. New since
+September, none affecting the labs: the credit no longer pays for Gemini platform or AI Studio
+use for sign-ups from 2026-11-16; a trial account cannot add GPUs, use Marketplace or request a
+quota increase; "access to products may be limited to prevent abuse"; and in some countries
+signup also asks to verify a bank account. The `e2-micro` allowance is counted in hours across
+all `e2-micro` instances in the three regions, not per instance.
+
 *Used by:* `operations/cloud-access-and-fallback.md`, `operations/cost-model.md`, D-18.
 
 ## R-02 · Google Cloud Free Trial FAQs
@@ -46,6 +53,9 @@ receive their own credit; a personal credit card is acceptable (a corporate card
 required); a pending authorisation may appear for 1–14 business days; **no charges occur
 unless the user manually upgrades**; after the trial and grace period the account closes
 and workloads are deleted with no charge.
+
+**RE-FETCHED 2026-12-03:** unchanged. The authorisation is $0.00–$1.00 and clears in 1–14
+business days; billing starts only on a manual upgrade; a personal card is accepted.
 
 *Used by:* the cost and access sections of the syllabus, and the pair-billing rules in
 `assessment-plan.md`.

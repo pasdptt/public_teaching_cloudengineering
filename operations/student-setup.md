@@ -28,6 +28,10 @@ week 4 costs you a lab.
 You do **not** need: a cloud account (not until week 4), a paid IDE, a database, or any
 Python package beyond `pytest` for the Lab 1 tests.
 
+**Before week 4** you also need the Google Cloud CLI, `gcloud`. It needs no account to
+install, and you sign in with it in the week 4 session. See
+[the Google Cloud CLI](#the-google-cloud-cli-before-week-4) below.
+
 ---
 
 ## macOS
@@ -212,6 +216,149 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r application/requirements-dev.txt
 ```
 
+---
+
+## The Google Cloud CLI (before week 4)
+
+From Lab 2 onwards you drive Google Cloud from your terminal with `gcloud`. Every lab script
+calls it.
+
+**Install it before the week 4 session.** Installing needs no Google account, creates
+nothing and costs nothing, and the download is a few hundred megabytes, which is the wrong
+thing to start on classroom wifi. **Do not sign in or run `gcloud init` yet.** That happens
+in the session, straight after you activate the trial (Lab 2, Part 0).
+
+> **Validation status.** The **macOS Homebrew** route has been run (the CLI installs and
+> `gcloud --version` answers). The **Ubuntu commands** for WSL were run in an Ubuntu 24.04
+> container, which is the same distribution WSL installs, but not on a Windows machine.
+> Both were checked against Google's install page on 3 December 2026. Signing in has not
+> been run, because it needs a real account.
+
+### macOS
+
+**With Homebrew** (the easiest route; you may already have it from installing Python):
+
+```bash
+brew install --cask gcloud-cli
+```
+
+Open a **new** terminal window, then go to [check it](#check-it).
+
+**Without Homebrew**, use Google's archive:
+
+1. Find out which Mac you have: `uname -m` prints `arm64` (Apple Silicon) or `x86_64` (Intel).
+2. Download the matching file from <https://cloud.google.com/sdk/docs/install-sdk>, in the
+   macOS tab: `google-cloud-cli-darwin-arm.tar.gz` for `arm64`, or
+   `google-cloud-cli-darwin-x86_64.tar.gz` for `x86_64`.
+3. Unpack it in your home folder and run the installer:
+
+   ```bash
+   cd ~
+   tar -xf ~/Downloads/google-cloud-cli-darwin-arm.tar.gz     # or the x86_64 file
+   ./google-cloud-sdk/install.sh
+   ```
+
+   Answer **Y** when it offers to update your `PATH`. It may offer to install a Python for
+   itself, which is fine: that Python is the CLI's own, separate from the one the course
+   application uses.
+4. Open a **new** terminal window.
+
+### Windows: inside WSL, not with the Windows installer
+
+Install `gcloud` **inside your WSL Ubuntu**, with the commands below. Do not use Google's
+Windows installer, even though the download page offers it first. The lab scripts are bash
+scripts that run inside WSL, and they can only call a `gcloud` that is installed there. A
+Windows `gcloud` is invisible to them, and the error you get, `gcloud: command not found`,
+does not say why.
+
+Open Ubuntu (not PowerShell) and run these, one at a time:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates gnupg curl openssh-client
+```
+
+```bash
+curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+```
+
+```bash
+echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee /etc/apt/sources.list.d/google-cloud-sdk.list
+```
+
+```bash
+sudo apt-get update && sudo apt-get install -y google-cloud-cli
+```
+
+The first line adds Google's signing key. The second tells `apt` where Google's packages are.
+The third installs the CLI. If the `gpg` command asks whether to overwrite the file, you have
+run it before: answer `y`.
+
+**Route B (native Windows) students:** set up WSL now (Route A above) and install `gcloud`
+inside it. The Lab 2 scripts are bash, checked on Linux and macOS only, and on native Windows
+`gcloud compute ssh` uses PuTTY rather than OpenSSH. Lab 2 is not the week to find out
+whether they still work.
+
+### Check it
+
+On either system:
+
+```bash
+gcloud --version     # expect "Google Cloud SDK" and a version number
+ssh -V               # Lab 2 connects to your VM over SSH; any OpenSSH version is fine
+```
+
+If both answer, you are done until week 4. Do not worry about a message saying that updates
+are available.
+
+### In the week 4 session: signing in
+
+You do this in class, after the trial is active. It is written here so you can read it
+first.
+
+```bash
+gcloud init
+```
+
+It opens a browser to sign in with the Google account you activated the trial on, asks you
+to allow access, and then asks you to pick a project: pick the one you created for the
+course. It may ask for a default zone; choose `us-central1-a`, or skip it, because the lab
+scripts set their own.
+
+**On WSL the browser may not open**, or it opens but the terminal never finishes waiting.
+Press Ctrl-C and run this instead:
+
+```bash
+gcloud init --no-launch-browser
+```
+
+It prints a long URL. Copy it into your browser on Windows, sign in, and paste the code the
+page gives you back into the terminal.
+
+Then check that it took:
+
+```bash
+gcloud auth list       # your account, marked ACTIVE with a *
+gcloud config list     # account = your account, project = your project id
+```
+
+**Two different sign-ins.** `gcloud auth login` (which `gcloud init` runs for you) lets
+*you* run `gcloud` commands. In Lab 3 you will also run
+`gcloud auth application-default login`, which lets *the application's code* on your laptop
+call Google Cloud as you. They are separate credentials, stored separately, and signing in to
+one does not sign you in to the other. Lab 3 explains why that matters.
+
+### If something goes wrong
+
+| What you see | Usual cause | Fix |
+|---|---|---|
+| `gcloud: command not found` straight after installing | The terminal was opened before the install changed your `PATH` | Open a new terminal window |
+| `gcloud: command not found` in WSL, but it works in PowerShell | You installed the Windows version | Install inside Ubuntu, with the commands above |
+| `NO_PUBKEY` or `not signed` from `apt-get update` | The key step failed or was skipped | Run the `curl … gpg --dearmor` line again, then the last line |
+| The sign-in browser never returns to the terminal | Usual on WSL | Ctrl-C, then `gcloud init --no-launch-browser` |
+| A command works on the wrong project | `gcloud init` picked a different project | `gcloud config set project YOUR_PROJECT_ID` |
+| A university or work network blocks the download | A proxy or firewall | Install at home or on a phone hotspot. Do not spend the session on it. |
+
 ## If you get stuck
 
 1. Read the error. This application tries hard to tell you what to fix — a configuration
@@ -226,5 +373,6 @@ pip install -r application/requirements-dev.txt
 ## What is deliberately not here
 
 No IDE is prescribed — use what you like. No virtual environment is required to *run* the
-application, because it has no dependencies. No cloud SDK yet: `gcloud` is installed in
-week 4, with the trial, and not before.
+application, because it has no dependencies. No cloud account before week 4: install
+`gcloud` beforehand, but sign in with it only in the week 4 session, after the trial is
+active.

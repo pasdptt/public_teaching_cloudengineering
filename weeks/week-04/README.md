@@ -7,6 +7,13 @@ Hierarchy, regions/zones, VMs, identity.
 - [Student notes](student-notes.md) — about **30 minutes**. The reading is the preparation; there is no separate revision session.
 - Slides: [present on claude.ai](https://claude.ai/artifact/8T9hqZG8EMCS84ZpdizsH5) · [Markdown source](slides.md)
 
+## Before the session
+
+- **Install the Google Cloud CLI** on your own machine, inside WSL on Windows:
+  [setup guide](../../operations/student-setup.md#the-google-cloud-cli-before-week-4), about
+  15 minutes. Check that `gcloud --version` answers. Do not sign in, and do not activate the
+  trial: both happen in the session.
+
 ## Do
 
 - **In the session:** Trial activation · Lab 2 start.

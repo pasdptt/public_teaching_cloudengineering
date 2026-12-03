@@ -7,11 +7,16 @@ require_gcloud
 SA_EMAIL="${SERVICE_ACCOUNT_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
 say "Creating service account ${SERVICE_ACCOUNT_NAME}"
-gcloud iam service-accounts create "$SERVICE_ACCOUNT_NAME" \
-  --project="$PROJECT_ID" \
-  --display-name="docapp runtime (Lab 2)" \
-  --description="Least-privilege identity for the course application" 2>/dev/null \
-  || note "already exists, continuing"
+# Ask first, rather than create and hide the error: a hidden error could be "the IAM API is
+# not enabled" (Part 0 step 4) or "permission denied", and both would then look like success.
+if gcloud iam service-accounts describe "$SA_EMAIL" --project="$PROJECT_ID" >/dev/null 2>&1; then
+  note "already exists, continuing"
+else
+  gcloud iam service-accounts create "$SERVICE_ACCOUNT_NAME" \
+    --project="$PROJECT_ID" \
+    --display-name="docapp runtime (Lab 2)" \
+    --description="Least-privilege identity for the course application"
+fi
 
 # TODO(lab02): grant the roles this identity needs -- and no more.
 #

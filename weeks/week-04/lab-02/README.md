@@ -30,6 +30,9 @@ debugging possible rather than superstitious.
 
 - [ ] Week 1's environment check passes.
 - [ ] Lab 1 submitted.
+- [ ] The `gcloud` CLI is installed and `gcloud --version` answers:
+      [setup guide](../../../operations/student-setup.md#the-google-cloud-cli-before-week-4).
+      Install only; do not sign in yet.
 - [ ] **Do not activate your trial before the week 4 session.** Ninety days has to reach week
       15. Part 0 is done together, in class.
 - [ ] If you cannot get a trial — eligibility, payment method, or a previous account — tell
@@ -46,8 +49,19 @@ Done together in the week 4 session.
    verification only. **Charging requires a manual upgrade to a paid account, which this
    course never asks you to do.**
 2. Create one project. Note its id — you will type it a lot.
-3. Install the `gcloud` CLI and run `gcloud init`.
-4. **Set a budget alert at $1.**
+3. Run `gcloud init` and sign in. **Install the `gcloud` CLI before the session**, with
+   [the setup guide](../../../operations/student-setup.md#the-google-cloud-cli-before-week-4),
+   which also covers signing in from WSL. **On Windows, install it inside WSL**, not with the
+   Windows installer: the lab's scripts are bash, and they run where your `gcloud` is.
+4. Turn on the two services this lab uses. A new project has them off:
+
+   ```bash
+   gcloud services enable compute.googleapis.com iam.googleapis.com
+   ```
+
+   It takes a minute or two. If it fails with a billing error, your project is not linked to
+   your trial billing account: fix that now, because every later step would fail the same way.
+5. **Set a budget alert at $1.**
 
 Why $1, when you have $300? Because your entire course is expected to cost under a dollar. An
 alert at $1 should never fire. An alert at $150 would tell you something had been wrong for
@@ -62,6 +76,7 @@ free tier, bounding your experiments, deleting what you create, and verifying.
 ```bash
 gcloud config list                      # your project and account
 gcloud billing accounts list            # your trial billing account
+gcloud services list --enabled | grep -E 'compute|iam.googleapis'   # both services on
 ```
 
 ---

@@ -12,13 +12,16 @@ APP_SRC="$(cd "$(dirname "$0")/../../../../application" && pwd)"
 [[ -d "$APP_SRC" ]] || { echo "ERROR: cannot find application/ at $APP_SRC" >&2; exit 1; }
 
 say "Copying the application to ${INSTANCE_NAME}"
-gcloud compute scp --recurse "$APP_SRC" "${INSTANCE_NAME}:~/application" \
+# Copy INTO the home directory, not onto ~/application: on a second run that folder exists,
+# and copying onto it would nest a new copy inside the old one, leaving the old code in place.
+gcloud compute scp --recurse "$APP_SRC" "${INSTANCE_NAME}:~/" \
   --project="$PROJECT_ID" --zone="$ZONE"
 
 say "Installing and starting"
 gcloud compute ssh "$INSTANCE_NAME" --project="$PROJECT_ID" --zone="$ZONE" --command "
   set -euo pipefail
   sudo mkdir -p /opt/docapp
+  sudo rm -rf /opt/docapp/application
   sudo cp -r ~/application /opt/docapp/
   sudo tee /etc/systemd/system/docapp.service >/dev/null <<'UNIT'
 [Unit]
@@ -45,7 +48,8 @@ StateDirectory=docapp
 WantedBy=multi-user.target
 UNIT
   sudo systemctl daemon-reload
-  sudo systemctl enable --now docapp
+  sudo systemctl enable docapp
+  sudo systemctl restart docapp    # restart, not just start: a second deploy must load the new code
   sleep 2
   systemctl is-active docapp
   curl -sS http://127.0.0.1:8080/healthz

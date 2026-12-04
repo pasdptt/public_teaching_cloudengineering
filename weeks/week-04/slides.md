@@ -440,6 +440,21 @@ Then **Part 2** — open exactly one door. `03-firewall.sh` asks you to choose t
 
 ---
 
+## Handing in Lab 2 — by Sat 19 Dec
+
+1. **First, get the course updates** (the scripts changed on 3 Dec): `git fetch upstream` then `git merge upstream/main`
+2. Commit your Part 2 **predictions before you run anything**
+3. `submissions/lab-02/README.md`, one section per item: **8**. Section 6 holds the full `06-verify-clean.sh` output
+4. Push, run `python3 operations/check_submission.py 2`, paste its link in Teams, press **Turn in**
+
+No tokens or keys in the repository. No trial? `lab-02/fallback.md`, same hand-in.
+
+<!--
+Say step 1 out loud at the start of the Lab 2 block too: a stale copy runs the old 02-deploy.sh and 04-service-account.sh. Full guide: operations/lab-submission.md.
+-->
+
+---
+
 ## This week's work — 180 minutes
 
 | | |

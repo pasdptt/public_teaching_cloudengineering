@@ -28,7 +28,7 @@
 |---|---|---|
 | **Quiz 2** | 15 | Weeks 1–3. **First thing**, before any cloud material |
 | Hierarchy | 15 | Project as billing and policy boundary; downward inheritance; one slide comparing Google Cloud, AWS and Azure |
-| Regions and zones | 15 | Blast radius vs latency floor. **Justify `us-central1` openly.** |
+| Regions and zones | 15 | Blast radius vs latency floor; one slide comparing Google Cloud, AWS and Azure. **Justify `us-central1` openly.** |
 | The VM | 20 | Machine type, image, **boot disk as a separate resource**, metadata |
 | **Addresses and the price table** | 15 | Ephemeral vs static. Idle costs double. The stopped-VM trap. |
 | Identity | 25 | Principals, roles, service accounts. **Live metadata-token demo.** Default Editor. |

@@ -124,6 +124,23 @@ You measure the floor yourself in Lab 2 Part 5.
 
 ---
 
+## Same two ideas, three brands
+
+| | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Region | `us-central1` | `us-east-1` | East US (`eastus`) |
+| Zone | `us-central1-a` | Availability Zone `us-east-1a` | Availability zone `1`, `2`, `3` |
+| Zones per region | Usually 3 or more | Usually 3 or more | Up to 3; **some regions have none** |
+| Beyond one region | Multi-regions for some services (Cloud Storage `US`) | Local Zones, nearer to users | Region pairs |
+
+On AWS and Azure your zone `a` or `1` may be another customer's `b` or `2`: names are mapped **per account or subscription**.
+
+<!--
+The ideas transfer exactly: a zone is a blast radius, a region a latency floor, on every provider. What changes is the naming, and the Azure catch that a region may have no zones at all, so "multi-zone" is a choice you can only make in some regions. Per-account mapping is why AWS publishes AZ IDs: to compare with someone else, compare IDs, not names.
+-->
+
+---
+
 <!-- _class: ask -->
 
 ## Why does a Bangkok class deploy to Iowa?

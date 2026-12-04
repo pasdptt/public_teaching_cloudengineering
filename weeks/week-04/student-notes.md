@@ -48,6 +48,19 @@ Two things follow, and they pull in opposite directions:
 - **A region is a latency floor.** Nothing you do makes `us-central1` closer to Bangkok. You
   measure that floor yourself in Lab 2 Part 5.
 
+The two ideas are the same on every provider; the names are not:
+
+| | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Region | `us-central1` | `us-east-1` | East US (`eastus`) |
+| Zone | `us-central1-a` | Availability Zone `us-east-1a` | Availability zone `1`, `2`, `3` |
+| Zones per region | Usually 3 or more | Usually 3 or more | Up to 3; **some regions have none** |
+| Beyond one region | Multi-regions for some services (Cloud Storage `US`) | Local Zones, nearer to users | Region pairs |
+
+On AWS and Azure, zone names are mapped **per account or subscription**: your `us-east-1a`
+or zone `1` may be a different building from another customer's. On Azure, some regions have
+no availability zones at all, so spreading across zones is only possible in some regions.
+
 This course runs in **`us-central1`**, and you should know why, because it is a real
 engineering trade rather than an arbitrary default: the Always Free tier exists only in
 `us-west1`, `us-central1` and `us-east1`. Running the same lab in `asia-southeast1` would be

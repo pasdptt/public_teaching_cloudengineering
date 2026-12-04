@@ -42,7 +42,8 @@
     "s32",
     "s33",
     "s34",
-    "s35"
+    "s35",
+    "s36"
   ],
   "sections": {
     "opening": {
@@ -63,23 +64,23 @@
     },
     "part4": {
       "description": "The virtual machine — 20 minutes",
-      "start": "s12"
+      "start": "s13"
     },
     "part5": {
       "description": "Addresses — 15 minutes",
-      "start": "s15"
+      "start": "s16"
     },
     "part6": {
       "description": "Identity — 25 minutes",
-      "start": "s20"
+      "start": "s21"
     },
     "part7": {
       "description": "Practical: activation — 30 minutes",
-      "start": "s26"
+      "start": "s27"
     },
     "part8": {
       "description": "Practical: Lab 2 — 45 minutes",
-      "start": "s30"
+      "start": "s31"
     }
   },
   "faces": {

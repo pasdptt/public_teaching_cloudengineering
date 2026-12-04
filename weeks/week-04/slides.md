@@ -85,11 +85,21 @@ Lab 2 Part 4 is the concrete example: the default service account holding Editor
 
 ---
 
-## Not "the same as an AWS account"
+## The same idea, three brands
 
-The nearest thing elsewhere is an account or a subscription. It is close, and it is not the same.
+| | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Top | Organisation | Organization | Entra tenant |
+| Grouping | Folders | Organizational units | Management groups |
+| **Billing and isolation unit** | **Project** | **Account** | **Subscription** |
+| Inside it | Resources | Resources (tags to group them) | **Resource groups**, then resources |
+| What flows down | IAM policies, organisation policies | Guardrail policies (SCPs); IAM stays per account | Role assignments, Azure Policy |
 
-*`course/concept-to-gcp-map.md` exists to stop exactly this kind of false equivalence.*
+Close, **not the same**: an AWS account has its own root and IAM users; a project has no human users of its own. Only Azure has resource groups.
+
+<!--
+Point at the bold row: that is where the bill lands on every provider. Then the last line: the nearest equivalent is not an exact match, which is what course/concept-to-gcp-map.md exists to stop. Ask: which layer would you delete to tear down a whole lab in one go? (Project, account, resource group: and each is a different-sized hammer.)
+-->
 
 ---
 

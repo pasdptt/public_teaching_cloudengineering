@@ -20,9 +20,21 @@ it, including resources that do not exist yet. That is convenient and it is how 
 accidentally give far more access than they meant to. You will see a concrete example in
 Lab 2 Part 4.
 
-The nearest thing on another provider is an account or a subscription. It is not an exact
-match, and pretending otherwise is the kind of false equivalence `course/concept-to-gcp-map.md`
-exists to prevent.
+The same idea exists on every provider, under different names:
+
+| | Google Cloud | AWS | Azure |
+|---|---|---|---|
+| Top | Organisation | Organization (management account) | Entra tenant, root management group |
+| Grouping | Folders | Organizational units | Management groups |
+| **Billing and isolation unit** | **Project** | **Account** | **Subscription** |
+| Inside it | Resources | Resources (tags to group them) | **Resource groups**, then resources |
+| What flows down | IAM policies, organisation policies | Guardrail policies (SCPs); IAM stays per account | Role assignments, Azure Policy |
+
+The nearest equivalents are close, and they are not an exact match. An AWS account has its own
+root user and its own IAM users; a Google Cloud project holds no human users of its own (people
+come from Google accounts or the organisation's directory); and only Azure has the
+resource-group layer between the billing unit and the resources. Pretending they are the same
+is the kind of false equivalence `course/concept-to-gcp-map.md` exists to prevent.
 
 ## Regions and zones
 

@@ -88,7 +88,9 @@ is the fix and lands much harder after this.
 
 **Before the session:**
 - [ ] Re-fetch the trial terms (`course/references.md` R-01, R-02) and update anything stale
-- [ ] Have `operations/cloud-access-and-fallback.md` §4 ready to hand out
+- [ ] Have the Lab 2 local path ready to hand out (`weeks/week-04/lab-02/fallback.md`), and
+      the labelled output of your own run of Parts 1–4 to post on Teams: the fallback
+      students' Parts 3–5 depend on it
 - [ ] Know which students flagged an eligibility or payment problem in week 1
 - [ ] Remind students to install `gcloud` before the session, install only, no sign-in
       (`operations/student-setup.md`, "The Google Cloud CLI"). A room of downloads at once

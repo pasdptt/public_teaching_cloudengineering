@@ -37,7 +37,7 @@ debugging possible rather than superstitious.
       15. Part 0 is done together, in class.
 - [ ] If you cannot get a trial — eligibility, payment method, or a previous account — tell
       the instructor **now**. The fallback path starts in the same session as everyone
-      else's, not quietly a week later.
+      else's, not quietly a week later: [the local path for this lab](fallback.md).
 
 ---
 

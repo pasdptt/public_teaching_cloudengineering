@@ -1,6 +1,6 @@
 # Week 4 — Cloud resource hierarchy, virtual machines and identity
 
-**Quiz 2 this week** (weeks 1–3). **You activate your trial in the session. Lab 2 starts.**
+**Quiz 2 at the start of the session** (weeks 1–3). **You activate your trial in the session. Lab 2 starts.**
 
 ---
 

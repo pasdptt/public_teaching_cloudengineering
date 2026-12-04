@@ -24,6 +24,6 @@ Hierarchy, regions/zones, VMs, identity.
 
 ## Due
 
-- **Quiz 2**, in the session (15 minutes, on paper)
+- **Quiz 2**, at the **start** of the session (15 minutes, on paper). Be on time
 
 The [weekly schedule](../../course/weekly-schedule.md) has the plan for every week.

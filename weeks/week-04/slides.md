@@ -21,9 +21,24 @@ Render:  bash course/slides/render.sh 04
 Cloud Computing: Principles and Practice
 
 <!--
-TIMING: 180 min total — 90 concepts · 15 quiz · 75 practical (30 activation + 45 Lab 2). No break row in the plan; take one at the quiz.
+TIMING: 180 min total — 15 quiz (first) · 90 concepts · 75 practical (30 activation + 45 Lab 2). No break row in the plan; take one before activation.
 Guide: course/teaching-guides/week-04.md
-HIGHEST-RISK SESSION IN THE COURSE. Before you start: trial terms re-fetched (references.md R-01, R-02); fallback handout (cloud-access-and-fallback.md §4) printed; the list of students who flagged eligibility problems in week 1.
+HIGHEST-RISK SESSION IN THE COURSE. Before you start: trial terms re-fetched (references.md R-01, R-02); fallback handout (weeks/week-04/lab-02/fallback.md) ready; the list of students who flagged eligibility problems in week 1.
+-->
+
+---
+
+<!-- _class: block -->
+
+<span class="min">15 minutes</span><span class="clock">0:00 – 0:15</span>
+
+# Quiz 2
+
+Weeks 1–3 · on paper · closed book
+
+<!--
+First thing, before any cloud material: nothing taught today is assessed. Collect at 0:15 sharp; latecomers get the time that is left.
+CLO-1, CLO-2, CLO-3 (introductory). Four questions: the "lightweight VM" myth; what survives a container deletion and a process restart; a request that fails from another machine while the app listens on 127.0.0.1; whether to retry a POST /jobs that timed out. Key in the private repository.
 -->
 
 ---
@@ -42,7 +57,7 @@ Three questions run through every cloud lab from here on:
 
 <!-- _class: block -->
 
-<span class="min">15 minutes</span><span class="clock">0:00 – 0:15</span>
+<span class="min">15 minutes</span><span class="clock">0:15 – 0:30</span>
 
 # Hierarchy
 
@@ -80,7 +95,7 @@ The nearest thing elsewhere is an account or a subscription. It is close, and it
 
 <!-- _class: block -->
 
-<span class="min">15 minutes</span><span class="clock">0:15 – 0:30</span>
+<span class="min">15 minutes</span><span class="clock">0:30 – 0:45</span>
 
 # Regions and zones
 
@@ -122,7 +137,7 @@ Take answers before you give yours. Guide: "Justify the region out loud".
 
 <!-- _class: block -->
 
-<span class="min">20 minutes</span><span class="clock">0:30 – 0:50</span>
+<span class="min">20 minutes</span><span class="clock">0:45 – 1:05</span>
 
 # The virtual machine
 
@@ -153,7 +168,7 @@ It is a separate resource, so deleting the VM is a question about the disk as we
 
 <!-- _class: block -->
 
-<span class="min">15 minutes</span><span class="clock">0:50 – 1:05</span>
+<span class="min">15 minutes</span><span class="clock">1:05 – 1:20</span>
 
 # Addresses
 
@@ -209,7 +224,7 @@ You will find that annoying, because the address changes every time. **Notice th
 
 <!-- _class: block -->
 
-<span class="min">25 minutes</span><span class="clock">1:05 – 1:30</span>
+<span class="min">25 minutes</span><span class="clock">1:20 – 1:45</span>
 
 # Identity
 
@@ -274,20 +289,6 @@ Show the project IAM policy with the default SA holding Editor. Ask what a remot
 <!-- _class: punch -->
 
 ## Least privilege is not a hardening step you do later. It is the default you start from.
-
----
-
-<!-- _class: block -->
-
-<span class="min">15 minutes</span><span class="clock">1:30 – 1:45</span>
-
-# Quiz 2
-
-Weeks 1–3
-
-<!--
-CLO-1, CLO-2, CLO-3 (introductory). Scenarios: attribute an incident; correct a statement about state durability; a container/VM difference; what survives a restart. Key in the private repository.
--->
 
 ---
 

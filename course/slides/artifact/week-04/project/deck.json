@@ -50,28 +50,28 @@
       "start": "s01"
     },
     "part1": {
-      "description": "Hierarchy — 15 minutes",
-      "start": "s03"
+      "description": "Quiz 2 — 15 minutes",
+      "start": "s02"
     },
     "part2": {
-      "description": "Regions and zones — 15 minutes",
-      "start": "s07"
+      "description": "Hierarchy — 15 minutes",
+      "start": "s04"
     },
     "part3": {
-      "description": "The virtual machine — 20 minutes",
-      "start": "s11"
+      "description": "Regions and zones — 15 minutes",
+      "start": "s08"
     },
     "part4": {
-      "description": "Addresses — 15 minutes",
-      "start": "s14"
+      "description": "The virtual machine — 20 minutes",
+      "start": "s12"
     },
     "part5": {
-      "description": "Identity — 25 minutes",
-      "start": "s19"
+      "description": "Addresses — 15 minutes",
+      "start": "s15"
     },
     "part6": {
-      "description": "Quiz 2 — 15 minutes",
-      "start": "s25"
+      "description": "Identity — 25 minutes",
+      "start": "s20"
     },
     "part7": {
       "description": "Practical: activation — 30 minutes",

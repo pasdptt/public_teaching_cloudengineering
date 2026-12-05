@@ -25,5 +25,7 @@ Hierarchy, regions/zones, VMs, identity.
 ## Due
 
 - **Quiz 2**, at the **start** of the session (15 minutes, on paper). Be on time
+- **Your project group**, by the end of the session day: two students at most, or alone. Post
+  both names, and which of you owns the cloud project, in the Teams "Project groups" thread
 
 The [weekly schedule](../../course/weekly-schedule.md) has the plan for every week.

@@ -455,6 +455,21 @@ Say step 1 out loud at the start of the Lab 2 block too: a stale copy runs the o
 
 ---
 
+## Project groups — tell me by the end of today
+
+- **Two at most.** Working alone is allowed; say so.
+- **Pick the owner.** The project runs in the owner's cloud project, on the owner's trial. If one of you has no trial, the other one owns it.
+- Both of you still activate your own trial today. **Labs stay individual.**
+- **Post both names in the Teams "Project groups" thread** by tonight.
+
+The brief comes in January. Nothing to build yet.
+
+<!--
+Why now: the owner's trial has to last to the end of the project, and a pair needs to know whose project it is before either of them spends anything on it. Create the Teams thread before the session. Anyone not in a group by tonight: follow up on Monday.
+-->
+
+---
+
 ## This week's work — 180 minutes
 
 | | |

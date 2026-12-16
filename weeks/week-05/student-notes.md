@@ -1,6 +1,6 @@
 # Week 5 — Virtual networking and access boundaries
 
-**Lab 2 is due at the end of this week**, including its graded teardown verification.
+**Lab 2 is due on Sat 19 Dec, 23:59**, including its graded teardown verification. No trial? You are on [the local path](../week-04/lab-02/fallback.md), Parts 3–6 this week.
 
 ---
 

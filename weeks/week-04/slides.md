@@ -440,7 +440,7 @@ Then **Part 2** — open exactly one door. `03-firewall.sh` asks you to choose t
 
 ---
 
-## Handing in Lab 2 — by Sat 19 Dec
+## Handing in Lab 2 — by Sat 19 Dec, 23:59
 
 1. **First, get the course updates** (the scripts changed on 3 Dec): `git fetch upstream` then `git merge upstream/main`
 2. Commit your Part 2 **predictions before you run anything**

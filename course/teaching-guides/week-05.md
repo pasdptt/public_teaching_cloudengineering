@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Outcomes** | CLO-3 |
-| **Assessment** | **Lab 2 due** at the end of this week, including graded teardown verification |
-| **Practical** | Lab 2 Parts 3–6 |
+| **Assessment** | **Lab 2 due Sat 19 Dec, 23:59**, including graded teardown verification. Set the same time on the Teams assignment |
+| **Practical** | Lab 2 Parts 3–6, or [the local path](../../weeks/week-04/lab-02/fallback.md) Parts 3–6 for students with no trial |
 | **Prep time** | ~3.5 h first delivery, ~1 h subsequently |
 
 ## Session objectives
@@ -107,6 +107,16 @@ what a real security review is, and what the project's security band asks for in
 
 ## Practical (60 min): Lab 2 Parts 3–6
 
+**Before the session:** post your labelled evidence from a real Lab 2 run on Teams. Students
+on [the local path](../../weeks/week-04/lab-02/fallback.md) cannot do Parts 3–5 without it:
+the metadata query and instance description (Part 3), the default account's IAM policy
+(Part 4), and the cross-continent `measure.py` numbers (Part 5). Label every file with the
+date and the project it came from. The same run gives you the VM for the refused-vs-hung demo.
+
+**Local-path students** work in containers in the same room, at the same pace. Check that they
+label every line of your evidence as yours, and that their Part 6 output shows no container,
+image or volume left.
+
 Watch for:
 
 - **Part 3's metadata observation passing unnoticed.** If nobody reacts to "no credential was
@@ -118,7 +128,8 @@ Watch for:
 - **Part 6's `TODO`.** Students will want the answer to which three resources survive a
   deleted VM. Point them at `operations/cost-model.md` §6 rather than telling them.
 
-**Before anyone leaves:** every student runs `06-verify-clean.sh` and shows you clean output.
+**Before anyone leaves:** every student runs `06-verify-clean.sh` (or, on the local path, the
+docker check) and shows you clean output.
 Do not let a room full of running instances go home for the weekend — this is the single
 cheapest intervention in the whole cost model.
 

@@ -23,7 +23,7 @@ Cloud Computing: Principles and Practice
 <!--
 TIMING: 180 min total — 90 concepts · 30 discussion · 60 practical. No break row: take one inside the firewall block, the longest.
 Guide: course/teaching-guides/week-05.md
-Before you start: a VM up for the refused-vs-hung demo, or recorded output (and say so). Lab 2 is due at the end of the week, with graded teardown verification.
+Before you start: a VM up for the refused-vs-hung demo, or recorded output (and say so). Your labelled Lab 2 evidence posted on Teams for the local-path students (fallback.md Parts 3–5 depend on it). Lab 2 is due Sat 19 Dec, 23:59, with graded teardown verification; set the same time on the Teams assignment.
 -->
 
 ---
@@ -282,6 +282,12 @@ Guide: "Discussion (30 min): narrow this design"
 
 Lab 2 Parts 3–6
 
+No trial? The local path, `lab-02/fallback.md`, Parts 3–6
+
+<!--
+Local-path students run the same session in containers. Parts 3–5 use YOUR labelled evidence from Teams (metadata query, instance description, IAM policy, cross-continent numbers) and must label every line of it as yours. Their Part 6 is the docker teardown plus a check that nothing is left; check that output before they leave too.
+-->
+
 ---
 
 <!-- _class: demo -->
@@ -347,6 +353,21 @@ Check the billing report at the start of week 6. Anyone over $1 has left somethi
 
 ---
 
+## Handing in Lab 2 — by Sat 19 Dec, 23:59
+
+1. **Tear down first**, then paste the full `06-verify-clean.sh` output into section 6
+2. `submissions/lab-02/README.md`, all **8** sections; your Part 2 predictions committed before you ran anything
+3. Push, run `python3 operations/check_submission.py 2`, paste its link in Teams, press **Turn in**
+4. Changed something before the deadline? Push, run the check again, **Undo turn in**, replace the link
+
+No tokens or keys in the repository. Local path: first line **"Local path"**, instructor evidence labelled.
+
+<!--
+The deadline on the Teams assignment is the one that counts: make sure it says Sat 19 Dec, 23:59. Only the link turned in at the deadline is marked. Full guide: operations/lab-submission.md.
+-->
+
+---
+
 ## This week's work — 180 minutes
 
 | | |
@@ -354,7 +375,7 @@ Check the billing report at the start of week 6. Anyone over $1 has left somethi
 | Read the notes | 25 min |
 | Lab 2 Parts 3–6 and the write-up, including teardown verification | 155 min |
 
-**Lab 2 is due at the end of this week.** Check the billing report the day after teardown too — usage takes time to appear.
+**Lab 2 is due tonight, Sat 19 Dec, 23:59.** Check the billing report the day after teardown too — usage takes time to appear.
 
 ---
 

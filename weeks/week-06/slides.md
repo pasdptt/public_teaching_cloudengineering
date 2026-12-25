@@ -23,7 +23,7 @@ Cloud Computing: Principles and Practice
 <!--
 TIMING: 180 min total — 85 concepts · 15 quiz · 10 discussion · 60 practical · 10 break.
 Guide: course/teaching-guides/week-06.md
-Before you start: check the billing report. Anyone over $1 has left something running from Lab 2 — have that conversation first.
+Before you start: check the billing report. Anyone over $1 has left something running from Lab 2 — have that conversation first. Ask who has not installed the Lab 3 packages: start their download now, not at 2:00.
 -->
 
 ---
@@ -199,6 +199,8 @@ It is **not** a claim about:
 
 With versioning on, deleting the object you can see leaves a **version** behind — and it still occupies storage.
 
+**Soft delete is on by default**: what you delete is kept, and billed, for **7 days**.
+
 Lab 3's graded teardown asks you to check, and to say **how** you checked.
 
 ---
@@ -328,6 +330,12 @@ Guide: "Discussion (10 min): argue the selection out loud"
 
 Lab 3 Parts 1–2
 
+No trial? The local path, `lab-03/fallback.md`, Parts 1–2
+
+<!--
+Local-path students run the same code and tests against an emulator in a container. They need nothing from you this week.
+-->
+
 ---
 
 ## Part 1 — choose before you build
@@ -341,6 +349,30 @@ For documents and for job records:
 3. What would have to change about the workload to reverse it
 
 Then the two you **rejected**, and why.
+
+---
+
+<!-- _class: demo -->
+
+## Before Part 2 — three things, once
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r application/requirements.txt -r application/requirements-dev.txt
+
+export PROJECT_ID="$(gcloud config get-value project)"
+
+gcloud auth application-default login
+```
+
+New terminal? **Activate and export again.**
+
+`gcloud auth login` signs in **the command**. `application-default login` signs in **your code**.
+
+<!--
+externally-managed-environment = no virtual environment. DefaultCredentialsError = no application-default login. An empty PROJECT_ID gives a bucket called -docapp-lab3.
+Local-path students skip the last two and set STORAGE_EMULATOR_HOST instead.
+-->
 
 ---
 

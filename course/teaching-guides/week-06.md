@@ -4,7 +4,7 @@
 |---|---|
 | **Outcomes** | CLO-4 |
 | **Assessment** | **Quiz 3** (weeks 3–5) |
-| **Practical** | Lab 3 Parts 1–2 |
+| **Practical** | Lab 3 Parts 1–2, or [the local path](../../weeks/week-06/lab-03/fallback.md) Parts 1–2 for students with no trial |
 | **Prep time** | ~3.5 h first delivery, ~1 h subsequently |
 
 ## Session objectives
@@ -14,6 +14,16 @@
 3. Distinguish durability from availability, and name what a durability figure does not cover.
 4. Justify a storage choice for a stated workload, including the rejected options.
 5. Explain the three components of storage cost and where operations dominate.
+
+---
+
+## Before the session
+
+- Check the billing report. Anyone over $1 has left something running from Lab 2.
+- Ask students to install the Lab 3 packages at home: `pip3` is refused outright on Ubuntu, WSL
+  and Homebrew Python, and a room downloading 80 MB each is a slow start.
+- Local-path students need nothing from you this week. **Next week they do:** labelled numbers for
+  the three configurations of Part 4, measured from Bangkok against a real project.
 
 ---
 
@@ -67,7 +77,8 @@ Land on:
 > **Replication protects against the media. Versioning and backups protect against you.**
 
 Then connect it to money: versioning on means deleted objects still cost, which is on Lab 3's
-graded teardown.
+graded teardown. Versioning is off unless you ask for it; **soft delete is on by default** and
+keeps what you deleted for 7 days, billed as storage (R-15).
 
 ### The Class A / Class B asymmetry
 
@@ -113,6 +124,13 @@ their opponents said.
 - **`gcloud auth application-default login`** is the first real stumble. It is a *different*
   credential from `gcloud auth login`, and the difference is worth explaining once to the
   whole room rather than five times individually.
+- **`externally-managed-environment`** from `pip3` means no virtual environment. The commands are
+  in the brief. The other half of this problem is a new terminal where it was not activated.
+- **An empty `PROJECT_ID`** gives a bucket called `-docapp-lab3` and an unhelpful error. It has to
+  be set in every new terminal.
+- **Local-path students** run the same tests against an emulator. Have one of them show the room
+  the anonymous read in Part 2: a document returned to nobody in particular, with no credentials.
+  It is the best available demonstration of what the two bucket flags are for.
 - **Bucket naming** is globally unique. The `${PROJECT_ID}-` prefix in the lab exists for
   that reason; someone will drop it and be confused.
 - **Watch for `exists()` by download.** It passes. Note who did it and raise it next week

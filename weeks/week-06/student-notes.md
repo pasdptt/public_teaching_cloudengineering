@@ -83,6 +83,10 @@ two is how people are surprised.
 That also matters for cleanup: if versioning is on, deleting the object you can see leaves a
 version behind that still costs money. Lab 3's teardown asks you to check.
 
+Cloud Storage adds a second safety net, and this one is **on by default**: **soft delete** keeps
+whatever you delete for 7 days, restorable, and billed as storage until it expires. It protects
+you from that `for` loop. It also means that an empty listing does not prove nothing is stored.
+
 ## Access control on storage
 
 The single most common cloud data breach is a storage bucket readable by anyone. Not a

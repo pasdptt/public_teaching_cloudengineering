@@ -142,6 +142,21 @@ down, or processing a request.
 *Used by:* Lab 4's cost model, and the explicit teaching point that setting minimum instances
 above zero converts request-priced execution into always-on execution.
 
+## R-15 · Cloud Storage soft delete
+<https://docs.cloud.google.com/storage/docs/soft-delete> ·
+<https://docs.cloud.google.com/storage/docs/deleting-buckets> ·
+<https://cloud.google.com/storage/pricing>
+**FETCHED 2026-12-24.**
+
+Confirmed: soft delete is **on by default** for new buckets, with a **7-day** retention
+(settable from 3 to 90 days, or 0 to switch it off). Soft-deleted objects are charged for
+storage in the same way as live ones, until the retention ends. A deleted bucket is itself
+soft-deleted and can be restored in that time. **Not stated:** whether the Always Free 5
+GB-months covers soft-deleted bytes. At Lab 3's volumes (kilobytes) it makes no practical
+difference.
+
+*Used by:* Lab 3's teardown and the week 6 notes.
+
 ## R-05 · NIST SP 800-145, *The NIST Definition of Cloud Computing*
 Mell, P. and Grance, T., NIST, September 2011.
 <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf>

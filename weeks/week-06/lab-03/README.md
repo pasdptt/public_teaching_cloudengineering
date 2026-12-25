@@ -32,8 +32,28 @@ which is the part most likely to matter in your working life.
 ## Before you start
 
 - [ ] Lab 2 submitted, and its resources torn down and verified.
-- [ ] `pip3 install -r application/requirements.txt` (the two cloud client libraries — this
-      is the first lab that needs any dependency at all).
+- [ ] **No trial?** Do [the local path](fallback.md) instead: the same code and the same tests,
+  against emulators on your laptop.
+- [ ] The cloud client libraries, in a virtual environment. This is the first lab where the
+  application needs any dependency at all. From the root of your repository:
+
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -r application/requirements.txt -r application/requirements-dev.txt
+  ```
+
+  Activate it again (the second line) in every new terminal. A plain `pip3 install` is
+  refused on Ubuntu, WSL and Homebrew Python: `externally-managed-environment`.
+- [ ] Your project id, in every terminal you use for this lab, and the two services switched on:
+
+  ```bash
+  export PROJECT_ID="$(gcloud config get-value project)"
+  echo "$PROJECT_ID"        # your project, not (unset)
+  gcloud services enable storage.googleapis.com firestore.googleapis.com
+  ```
+- [ ] `gcloud auth application-default login`, so that *your code* can call Google Cloud. It is a
+  different credential from `gcloud auth login`, which only signs in the `gcloud` command.
 - [ ] Your trial has not expired.
 
 ---
@@ -190,10 +210,20 @@ gcloud storage ls --project="$PROJECT_ID"
 gcloud firestore databases list --project="$PROJECT_ID"
 ```
 
-**Two things that are different this time**, and both are on the graded list:
+**Three things that are different this time.** The first and the last are on the graded list:
 
 - **Object versions.** If versioning is on, deleting the visible object leaves a version
   behind that still occupies storage. Check, and say how you checked.
+- **Soft delete.** This one is **on by default** for a new bucket: what you delete, including
+  the bucket itself, is kept for **7 days**, can be restored, and is billed as storage until
+  then. Your few kilobytes cost nothing, and `gcloud storage ls` no longer shows them. This does:
+
+  ```bash
+  gcloud storage ls --buckets --soft-deleted --full --project="$PROJECT_ID"
+  ```
+
+  So "the listing is empty" and "nothing is stored" are not the same claim. Say which one you
+  are making. (`course/references.md` R-15.)
 - **The Firestore database.** You may keep it — an empty Firestore database costs nothing,
   which is exactly why it was chosen. But **empty the collection**, and say in your
   submission which you did and why. "It's free so I left it" is an acceptable answer *if you
@@ -223,7 +253,7 @@ Your two implementations are in the same commit. One numbered `##` section per i
 
 | Resource | Removed by | Watch |
 |---|---|---|
-| Cloud Storage bucket + objects | `gcloud storage rm -r` | **Object versions**, if versioning is on |
+| Cloud Storage bucket + objects | `gcloud storage rm -r` | **Object versions**, if versioning is on. **Soft-deleted** copies for 7 days, by default |
 | Firestore `(default)` database | may be kept — empty it | Named databases bill; `(default)` does not |
 | Firestore documents | delete the collection | 20,000 deletes/day free — plenty |
 
@@ -241,6 +271,9 @@ multi-region names like `nam5`, not `us-central1`. Check current documentation.
 **`FAILED_PRECONDITION: The query requires an index`** — your query needs a composite index.
 Before creating one, ask whether you need the `order_by` you added. The intended
 implementations need no composite index at all.
+
+**`DefaultCredentialsError: Your default credentials were not found`** — the same cause: your
+code has no credentials yet. `gcloud auth application-default login`.
 
 **Tests skip rather than run** — the environment variables are not set. That is the guard
 working: these tests touch real resources and never run by accident.

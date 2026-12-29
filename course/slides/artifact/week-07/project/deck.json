@@ -40,7 +40,8 @@
     "s30",
     "s31",
     "s32",
-    "s33"
+    "s33",
+    "s34"
   ],
   "sections": {
     "opening": {
@@ -69,15 +70,15 @@
     },
     "part6": {
       "description": "Choosing a data service — 15 minutes",
-      "start": "s20"
+      "start": "s21"
     },
     "part7": {
       "description": "Discussion — 25 minutes",
-      "start": "s24"
+      "start": "s25"
     },
     "part8": {
       "description": "Practical — 60 minutes",
-      "start": "s27"
+      "start": "s28"
     }
   },
   "faces": {

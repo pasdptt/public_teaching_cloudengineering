@@ -20,7 +20,7 @@ Saturdays. Do not date the syllabus from anywhere else.
 | — | Sat 12 Dec 2026 | **No class.** Lab 2 has two weeks |
 | 5 | Sat 19 Dec 2026 | Lab 2 due |
 | 6 | Sat 26 Dec 2026 |  |
-| 7 | Sat 2 Jan 2027 |  |
+| 7 | Sat 2 Jan 2027 | Lab 3 due **Fri 8 Jan**, 23:59 |
 | 8 | Sat 9 Jan 2027 | ← **Quiz 4** · practice questions · trial check (no teaching, no midterm) |
 | 9 | Sat 16 Jan 2027 |  |
 | 10 | Sat 23 Jan 2027 |  |

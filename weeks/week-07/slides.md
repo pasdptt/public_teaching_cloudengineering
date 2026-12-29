@@ -23,7 +23,7 @@ Cloud Computing: Principles and Practice
 <!--
 TIMING: 180 min total — 85 concepts · 25 discussion · 60 practical · 10 break.
 Guide: course/teaching-guides/week-07.md
-Before you start: application/docapp/service.py open at create_job, ready to project. Lab 3 is due at the end of the week. Next week is Quiz 4 and consolidation; there is no midterm (D-74). Say so before the session ends.
+Before you start: application/docapp/service.py open at create_job, ready to project. Lab 3 is due Fri 8 Jan, 23:59: check that the Teams assignment says the same. Next week is Quiz 4 and consolidation; there is no midterm (D-74). Say so before the session ends.
 -->
 
 ---
@@ -197,6 +197,22 @@ Ask: how many jobs, and what was the idempotency key supposed to guarantee?
 
 ---
 
+## Firestore is strongly consistent. It still happens.
+
+Both lookups were **right**: when each one ran, there was no job with that key.
+
+| Guarantee | Answers | Does it stop the duplicate? |
+|---|---|---|
+| **Strong consistency** | What does *one read* see? | **No** — neither read was stale |
+| **Atomicity** | Can anything happen *between two operations*? | **Yes** — check and write become one step |
+
+<!--
+Firestore reads and queries are strongly consistent by default (references.md R-16). Before showing the table, ask: "Firestore never gives you a stale read here. So are we safe?" Wait for a yes, then go back one slide.
+The earlier idempotency question (a lookup that misses a key) is what an EVENTUALLY consistent store would add. This race needs no staleness at all.
+-->
+
+---
+
 <!-- _class: ask -->
 
 ## You fixed this in Lab 1 with a lock.
@@ -308,7 +324,7 @@ gcloud firestore databases create --location=nam5 --project="$PROJECT_ID"
 DOCAPP_TEST_PROJECT="$PROJECT_ID" python3 -m pytest -m lab03 -q
 ```
 
-The location is a multi-region name — `nam5`, not `us-central1`.
+`nam5` is a multi-region: Iowa and Oklahoma. A single region such as `us-central1` is valid too. You **cannot change it later**, so use `nam5`, like everyone else.
 
 <!--
 Composite index errors are almost always an unnecessary order_by in find_by_idempotency_key. The intended implementations need no composite index.
@@ -354,10 +370,11 @@ gcloud firestore databases list --project="$PROJECT_ID"
 ```
 
 - **Object versions** — check, and say how you checked.
-- **Firestore** — empty the collection; keeping the empty `(default)` database is fine *if you can show it is free*.
+- **Firestore** — empty the collection; keeping the empty `(default)` database is fine *if you can show it is free*. One way to empty it: `gcloud firestore bulk-delete --collection-ids=jobs`
 
 <!--
-BEFORE ANYONE LEAVES: bucket deleted, versioning checked, verification output shown.
+Finished Part 4? Tear down now and show the verification output: bucket deleted, versioning checked. Not finished? Keep the resources, they cost nothing at this size, and tear down before handing in on Friday.
+The bulk-delete command is a suggestion. Deleting from the console or from their own code is just as good.
 -->
 
 ---
@@ -369,7 +386,7 @@ BEFORE ANYONE LEAVES: bucket deleted, versioning checked, verification output sh
 | Read the notes | 25 min |
 | Lab 3 Parts 3–5: Firestore, the experiment, teardown | 155 min |
 
-**Lab 3 is due at the end of this week**, with teardown verification.
+**Lab 3 is due Fri 8 Jan, 23:59**, with teardown verification. Hand in as for Lab 2: push, `python3 operations/check_submission.py 3`, turn in the link on Teams.
 
 ---
 

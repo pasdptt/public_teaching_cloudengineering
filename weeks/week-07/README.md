@@ -16,6 +16,7 @@ Replication, consistency, transactions, choosing.
 
 ## Due
 
-- **Lab 3**, by the end of this week — [rubric](../week-06/lab-03/rubric.md) · [how to hand in](../../operations/lab-submission.md)
+- **Lab 3**, by **Fri 8 Jan, 23:59** — [rubric](../week-06/lab-03/rubric.md) · [how to hand in](../../operations/lab-submission.md).
+  The deadline on the Teams assignment is the one that counts.
 
 The [weekly schedule](../../course/weekly-schedule.md) has the plan for every week.

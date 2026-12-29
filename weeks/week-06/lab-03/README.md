@@ -229,6 +229,14 @@ gcloud firestore databases list --project="$PROJECT_ID"
   submission which you did and why. "It's free so I left it" is an acceptable answer *if you
   can show it is free*.
 
+  One way to empty it, as a suggestion (the console, or your own code, is just as good):
+
+  ```bash
+  gcloud firestore bulk-delete --collection-ids=jobs --project="$PROJECT_ID"
+  ```
+
+  It counts one delete per document against the free quota (`course/references.md` R-17).
+
 Include the verification output.
 
 ---
@@ -263,8 +271,10 @@ Your two implementations are in the same commit. One numbered `##` section per i
 `gcloud auth application-default login`. Note that this is a *different* credential from
 `gcloud auth login`, and understanding why is worth five minutes.
 
-**`404 Not Found` creating the Firestore database** — the location format. Firestore uses
-multi-region names like `nam5`, not `us-central1`. Check current documentation.
+**`404 Not Found` creating the Firestore database** — check the spelling of the
+location first. This lab uses `nam5`, a multi-region (Iowa and Oklahoma). A single region
+such as `us-central1` is valid too, but the location cannot be changed once the database exists
+(`course/references.md` R-18).
 
 **`the (default) database already exists`** — good. Use it.
 

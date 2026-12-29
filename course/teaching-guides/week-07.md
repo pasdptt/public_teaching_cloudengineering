@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Outcomes** | CLO-4, CLO-5 |
-| **Assessment** | **Lab 3 due** at the end of this week |
+| **Assessment** | **Lab 3 due Fri 8 Jan, 23:59**. Set the same time on the Teams assignment |
 | **Practical** | Lab 3 Parts 3–5 |
 | **Prep time** | ~3.5 h first delivery, ~1 h subsequently |
 
@@ -67,6 +67,13 @@ Then connect it backwards: this is precisely the race their Lab 1 `FileJobStore`
 threads, which they fixed with a lock. Ask why a lock does not work now. Land on: a lock is
 scoped to one process, and there are about to be several.
 
+Then close the escape route: *"Firestore is strongly consistent, so are we safe?"* Its reads
+are, by default (R-16), and the duplicate still happens. Neither lookup was stale; the other
+request fitted between the check and the write. Consistency is about what one read sees,
+atomicity is about what can happen between two operations. The stale-key question earlier in the
+session is what an *eventually* consistent store would add on top. Students merge the two unless
+you separate them.
+
 **Do not fix it.** Lab 3 does not ask them to. Being able to *see* it is the objective, and
 an unfixed known race that the class can articulate is a better teaching artefact than a
 correct implementation nobody examined.
@@ -106,6 +113,7 @@ are rarely allowed to give it.
 |---|---|---|
 | "Eventual consistency means unreliable" | Consistency block | It means a window. Ask how long, and who notices. |
 | "We need strong consistency everywhere" | Selection discussion | Per operation. Which of *your* reads would a user notice as stale? |
+| "Firestore is strongly consistent, so no duplicates" | After the race demo | Was either read wrong? No. Then what went wrong? The gap between check and write. |
 | "Transactions are a database feature you turn on" | Transactions block | They are a guarantee you need or do not. Show the race first. |
 | "The lock fixed it in Lab 1, so we're fine" | After the race demo | One process. Ask what a lock means across three instances. |
 | "Firestore is better than Cloud SQL" | After the cost comparison | Better *for this*, on idle cost. Ask for a workload where it loses. |
@@ -120,16 +128,21 @@ Watch for:
 - **A named Firestore database.** This is the one way this lab can quietly cost money — a
   named database qualifies for no free quota and bills from the first operation. Say it out
   loud before they start, and check afterwards.
-- **Location format.** Firestore wants a multi-region name like `nam5`, not `us-central1`.
-  Expect at least one confused student.
+- **Location.** The lab uses `nam5`, a multi-region (Iowa and Oklahoma). `us-central1` is
+  valid too (R-18), so a student who chose it has not broken anything. The location cannot be
+  changed after creation: let them keep it and state it with their Part 4 numbers.
 - **`count()` by streaming.** Passes every test. Note who; their own question-4 answer is the
   teaching moment, so do not pre-empt it.
 - **Composite index errors.** Almost always an unnecessary `order_by` in
   `find_by_idempotency_key`. The intended implementations need no composite index.
 - **Part 4 single runs.** Insist on three.
 
-**Before anyone leaves:** bucket deleted, versioning checked, verification output shown. And
-remind them of Part 4's prediction question about deploying in the same region — Lab 4
+**Emptying the collection.** The brief suggests `gcloud firestore bulk-delete`. The console, or
+their own code, is just as good.
+
+**Before anyone leaves:** whoever has finished Part 4 tears down now and shows the verification
+output: bucket deleted, versioning checked. The rest have until Fri 8 Jan. Nothing here costs
+money at this size, so waiting is safe; forgetting costs them band C marks. And remind everyone of Part 4's prediction question about deploying in the same region — Lab 4
 settles it, and a committed prediction now is worth marks then.
 
 ## Links

@@ -1,6 +1,6 @@
 # Week 7 — Replication, consistency and choosing a data service
 
-**Lab 3 is due at the end of this week.**
+**Lab 3 is due on Fri 8 Jan, 23:59**, including its graded teardown verification.
 
 ---
 
@@ -35,6 +35,12 @@ For the course application: a job status read one second stale is invisible. A d
 lookup that misses a just-written idempotency key creates a **second job** — a user-visible
 duplicate. Same application, two different requirements.
 
+**What Firestore gives you.** Its reads, queries included, are **strongly consistent by default**
+(`course/references.md` R-16): a read sees every write committed before it started. A stale read
+is something you have to ask for, and nothing in Lab 3 asks. So in your application the lookup
+will not miss a key because a replica was behind. The duplicate can still happen, for a different
+reason, and that is the next section.
+
 ## Transactions, and when you need one
 
 A transaction makes several operations atomic: all of them happen, or none does.
@@ -48,6 +54,13 @@ duplicate that idempotency was supposed to prevent.
 Notice this is the same problem your Lab 1 `FileJobStore` had between threads, and you solved
 it with a lock. A lock works within one process. Across machines it does not, and a
 transaction is the distributed answer.
+
+**Strong consistency does not prevent this.** Both lookups gave the right answer: when each one
+ran, there really was no job with that key. The gap is not between two replicas. It is between
+your check and your write, and another request fits inside it. Two different guarantees:
+
+- **Consistency** is about what *one read* sees.
+- **Atomicity** is about whether anything can happen *between two operations*.
 
 **You are not asked to fix this in Lab 3**, and the application has the race today. You *are*
 asked to be able to see it. Being able to point at the check-then-act in `service.py` and say
@@ -112,7 +125,8 @@ obvious on a bill. Noticing it yourself is the skill being assessed.
 | Read these notes | 25 min |
 | Lab 3 Parts 3–5: Firestore, the experiment, teardown | 155 min |
 
-**Lab 3 is due at the end of this week**, with teardown verification.
+**Lab 3 is due on Fri 8 Jan, 23:59**, with teardown verification. Hand it in the way you handed in
+Lab 2: push, run `python3 operations/check_submission.py 3`, and turn in the link it prints on Teams.
 
 ## Check yourself
 

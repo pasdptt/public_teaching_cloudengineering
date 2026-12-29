@@ -157,6 +157,38 @@ difference.
 
 *Used by:* Lab 3's teardown and the week 6 notes.
 
+## R-16 · Firestore read consistency
+<https://docs.cloud.google.com/firestore/docs/understand-reads-writes-scale>
+**FETCHED 2026-12-26.**
+
+Confirmed: Firestore reads are **strongly consistent by default**: a read returns the latest
+version, reflecting every write committed before the read started. A stale read is opt-in,
+through the `read_time` option.
+
+*Used by:* the week 7 notes, deck and teaching guide.
+
+## R-17 · Firestore bulk delete
+<https://docs.cloud.google.com/firestore/docs/manage-data/bulk-delete>
+**FETCHED 2026-12-26.**
+
+Confirmed: `gcloud firestore bulk-delete --collection-ids=…` deletes whole collections. Billing
+must be enabled on the project. It is charged as one delete per document plus index-entry reads,
+counted against the free quota when the operation completes. Documents written after it starts
+are not deleted. **Not run** against a real project by the course.
+
+*Used by:* Lab 3's teardown, as a suggestion.
+
+## R-18 · Firestore locations
+<https://docs.cloud.google.com/firestore/docs/locations>
+**FETCHED 2026-12-26.**
+
+Confirmed: a database can sit in a **multi-region** or a **single region**. `nam5` is a
+multi-region with read-write regions `us-central1` (Iowa) and `us-central2` (Oklahoma);
+`us-central1` is also a valid location by itself. The location cannot be changed after creation.
+Earlier versions of the course notes said `us-central1` was not accepted. That was wrong.
+
+*Used by:* Lab 3 Part 3, the week 7 deck and teaching guide.
+
 ## R-05 · NIST SP 800-145, *The NIST Definition of Cloud Computing*
 Mell, P. and Grance, T., NIST, September 2011.
 <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf>

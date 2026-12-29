@@ -18,8 +18,8 @@ as everyone else. The only difference is what answers it: two
 
 **Honest gaps** (say so in your write-up, don't paper over them): no durability at all, no
 replication, no access control, no distance, and no bill. Where the brief asks about latency to
-Iowa, answer from the **instructor's labelled evidence**, posted on Teams for week 7, never as
-your own measurement.
+Iowa, **work out an estimate yourself** and label it as one (Part 4). Never present it as a
+measurement.
 
 ---
 
@@ -131,8 +131,10 @@ Measure all three configurations exactly as the brief says. Your differences wil
 few milliseconds to a few tens, because the network is inside your laptop. That is your finding:
 it is the cost of the client library and the protocol, **with the distance taken out**.
 
-Then use the instructor's labelled numbers for the same three configurations against Iowa. The
-gap between their increase and yours is mostly distance. Say where that estimate is weakest.
+Then put the distance back, **by estimate**. No numbers are supplied: working out how to get a
+defensible figure for Bangkok to Iowa is part of your exercise. Show where the figure came from,
+the arithmetic that turns it into an estimate for configurations B and C, and where that estimate
+is weakest.
 
 ## Part 5 — Teardown and verification · **graded**
 
@@ -159,6 +161,7 @@ The same `submissions/lab-03/README.md` with the same eight sections, plus a fir
 
 - **Section 2:** what the anonymous read returned, and which flag prevents it.
 - **Section 4:** the `data/` deletion **and** the store-removal experiment.
-- **Section 5:** your numbers and the instructor's in separate, labelled columns.
+- **Section 5:** your measurements and your estimate for Iowa in separate, labelled columns, with the
+  source of the estimate.
 - **Section 7:** $0, with the reason, and what the cloud version would have used of each free
   allowance.

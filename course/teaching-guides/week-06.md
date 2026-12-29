@@ -22,8 +22,8 @@
 - Check the billing report. Anyone over $1 has left something running from Lab 2.
 - Ask students to install the Lab 3 packages at home: `pip3` is refused outright on Ubuntu, WSL
   and Homebrew Python, and a room downloading 80 MB each is a slow start.
-- Local-path students need nothing from you this week. **Next week they do:** labelled numbers for
-  the three configurations of Part 4, measured from Bangkok against a real project.
+- Local-path students need nothing from you, this week or next. In Part 4 they estimate the
+  latency to Iowa themselves and label it as an estimate.
 
 ---
 
